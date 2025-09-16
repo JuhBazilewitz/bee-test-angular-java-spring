@@ -1,0 +1,45 @@
+<div>
+  <div style="margin-bottom:12px;">
+    <a [routerLink]="['/']">Voltar</a>
+  </div>
+
+  <h2>Novo Cliente</h2>
+
+  <form [formGroup]="clienteForm" (ngSubmit)="salvar()">
+    <div>
+      <label>Nome: <input formControlName="nome"></label>
+      <div *ngIf="clienteForm.get('nome')?.invalid && clienteForm.get('nome')?.touched" style="color:red;">Nome obrigatório</div>
+    </div>
+
+    <div>
+      <label>Data de Nascimento: <input type="date" formControlName="dataNascimento"></label>
+      <div *ngIf="clienteForm.get('dataNascimento')?.invalid && clienteForm.get('dataNascimento')?.touched" style="color:red;">Data de nascimento obrigatória</div>
+    </div>
+
+    <div>
+      <label>NIF: <input formControlName="nif"></label>
+      <div *ngIf="clienteForm.get('nif')?.invalid && clienteForm.get('nif')?.touched" style="color:red;">NIF obrigatório</div>
+    </div>
+
+    <div formArrayName="enderecos" style="margin-top:12px;">
+      <div *ngFor="let endereco of enderecos.controls; let i=index" [formGroupName]="i" style="border:1px solid #ddd; padding:8px; margin-bottom:8px;">
+        <h4>Endereço {{i+1}}</h4>
+        <div><label>Rua: <input formControlName="rua"></label></div>
+        <div><label>Número: <input formControlName="numero"></label></div>
+        <div><label>Complemento: <input formControlName="complemento"></label></div>
+        <div><label>Código Postal: <input formControlName="codigoPostal"></label></div>
+        <div><label>Conselho: <input formControlName="conselho"></label></div>
+        <div><label>Distrito: <input formControlName="distrito"></label></div>
+        <button type="button" (click)="removerEndereco(i)" [disabled]="enderecos.length<=1">Remover</button>
+      </div>
+    </div>
+
+    <button type="button" (click)="adicionarEndereco()">Adicionar Endereço</button>
+
+    <div *ngIf="error" style="color:red; margin-top:8px;">{{ error }}</div>
+
+    <div style="margin-top:12px;">
+      <button type="submit" [disabled]="submitting">Salvar</button>
+    </div>
+  </form>
+</div>

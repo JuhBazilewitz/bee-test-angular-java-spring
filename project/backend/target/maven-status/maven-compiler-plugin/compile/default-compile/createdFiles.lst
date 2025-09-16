@@ -1,0 +1,6 @@
+com/example/clientes/controller/ClienteController.class
+com/example/clientes/repository/ClienteRepository.class
+com/example/clientes/service/ClienteService.class
+com/example/clientes/entity/Cliente.class
+com/example/clientes/ClientesApplication.class
+com/example/clientes/entity/Endereco.class

@@ -1,0 +1,19 @@
+<div>
+  <div style="margin-bottom:12px;">
+    <a [routerLink]="['/novo']">Novo Cliente</a>
+  </div>
+
+  <div *ngIf="loading">Carregando...</div>
+  <div *ngIf="error" style="color: red">{{ error }}</div>
+
+  <ul *ngIf="!loading && clientes?.length">
+    <li *ngFor="let c of clientes" style="margin-bottom:8px;">
+      <strong>{{ c.nome }}</strong> — {{ c.nif }} — {{ c.dataNascimento | date }}
+      <button (click)="excluir(c.id)" style="margin-left:8px;">Excluir</button>
+    </li>
+  </ul>
+
+  <div *ngIf="!loading && (!clientes || clientes.length === 0)">
+    Sem clientes cadastrados.
+  </div>
+</div>
